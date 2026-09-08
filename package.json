@@ -1,0 +1,15 @@
+{
+  "name": "cidade-reiniciada",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Protótipo de Cidade Reiniciada: programação e reconstrução.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "start": "node server/index.js",
+    "start:web": "python3 -m http.server 8000 --directory public",
+    "setup:lua": "node scripts/setup-lua.mjs",
+    "runtimes": "node scripts/check-runtimes.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#0c161c"><meta name="description" content="Programe Nilo, explore uma cidade esquecida e devolva a primeira luz ao quarteirão. Um jogo para aprender programação experimentando.">
+ <title>Cidade Reiniciada — A primeira luz</title>
+ <link rel="icon" href="./favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./css/style.css"><link rel="stylesheet" href="./css/editor.css">
+</head>
+<body>
+ <header class="topbar">
+  <a class="brand" href="./" aria-label="Cidade Reiniciada"><span class="brand-mark">CR<span>↗</span></span><span>CIDADE<span class="brand-second">REINICIADA</span></span></a>
+  <div class="chapter-name"><span class="eyebrow">CAPÍTULO 01</span><span>A primeira luz</span></div>
+  <div class="top-actions"><span class="version">PROTÓTIPO 0.3</span><button id="menu-btn" class="header-button">Início</button><button id="sound-btn" class="icon-btn" aria-label="Música e efeitos" title="Música e efeitos">♪</button><button id="help-btn" class="icon-btn" aria-label="Como jogar" title="Como jogar">?</button></div>
+ </header>
+ <main class="workspace">
+  <section class="world-panel" aria-label="Mapa 3D da cidade">
+   <div id="world"></div>
+   <div class="district-badge"><span class="status-light"></span> DISTRITO DA ESTAÇÃO <span>01 / 01</span></div>
+   <article class="mission-card">
+    <div class="mission-kicker"><span id="mission-index">MISSÃO 01</span><span id="concept" class="tag">Sequência</span></div>
+    <h1 id="mission-title">Um pequeno passo</h1>
+    <p id="mission-goal">Leve Nilo até o sinal luminoso: coluna 3, linha 4.</p>
+    <div class="objective"><span class="objective-ring" id="objective-icon"></span><span id="objective-progress">Posição 1, 4 → 3, 4</span></div>
+   </article>
+   <div class="map-controls"><button id="rotate-left" class="icon-btn" aria-label="Girar câmera à esquerda" title="Girar câmera">↶</button><button id="camera-reset" class="icon-btn" aria-label="Centralizar câmera" title="Centralizar câmera">⌖</button><button id="rotate-right" class="icon-btn" aria-label="Girar câmera à direita" title="Girar câmera">↷</button><span></span><button id="zoom-in" class="icon-btn" aria-label="Aproximar câmera">+</button><button id="zoom-out" class="icon-btn" aria-label="Afastar câmera">−</button></div>
+   <div id="tile-info" class="tile-info" hidden></div>
+   <div class="map-caption"><span class="map-dot"></span><span>Clique no chão para inspecionar · arraste para girar</span></div>
+   <div id="success-card" class="success-card" hidden><span class="eyebrow">CONEXÃO RESTABELECIDA</span><h2>Um novo começo.</h2><p id="success-text"></p><button id="next-btn" class="primary">Próxima missão <span>→</span></button></div>
+   <div class="robot-dock"><div class="robot-identity"><span class="robot-icon">▣</span><div><strong>NILO<span>UNIDADE 01</span></strong><small id="robot-status">Aguardando instruções</small></div></div><div class="robot-stat"><span>BATERIA</span><strong id="battery">100<span>%</span></strong><div class="battery-track"><i id="battery-fill"></i></div></div><div class="robot-stat"><span>INVENTÁRIO</span><strong id="inventory">00<span> peças</span></strong></div><div class="robot-stat position-stat"><span>POSIÇÃO</span><strong id="position">1<span>, </span>4</strong></div></div>
+  </section>
+  <aside class="terminal" aria-label="Estação de programação">
+   <div class="terminal-heading"><div><span class="eyebrow">ESTAÇÃO DE CONTROLE</span><h2>Seu código. Uma nova cidade.</h2></div><span class="terminal-glyph">⌘</span></div>
+   <div class="editor-tabs"><div class="editor-tab-buttons" role="tablist" aria-label="Painel"><button class="active" id="code-tab" role="tab" aria-selected="true" aria-controls="code-pane">&lt;/&gt; Programa</button><button id="manual-tab" role="tab" aria-selected="false" aria-controls="manual-pane">▤ Manual</button></div><label class="language-picker"><span class="sr-only">Linguagem do código</span><select id="language-select" aria-label="Linguagem do código"></select></label></div>
+   <button id="lesson-open" class="lesson-link">✧ Entenda o conceito desta missão <span>↗</span></button>
+   <div id="code-pane" class="code-pane" role="tabpanel" aria-labelledby="code-tab">
+    <div class="file-bar"><span><i class="file-dot"></i> missao_01.py</span><span id="save-status">Salvo neste dispositivo</span></div>
+    <div class="language-context"><strong id="editor-language-name">Python</strong><code id="editor-language-command">await robot.move("east")</code><details><summary>Como escrever nesta linguagem</summary><p id="editor-language-help"></p><p>move, collect e inspect são comandos do jogo: os nomes representam as mesmas ações de Nilo. A forma de escrever depende da linguagem.</p><pre id="editor-language-example"></pre></details></div>
+    <div class="indent-toolbar" role="group" aria-label="Organização do código">
+     <button id="organize-code" type="button" title="Padronizar os blocos Python com quatro espaços">Organizar código</button>
+     <button id="indent-code" type="button" title="Aumentar o recuo da linha ou das linhas selecionadas (Tab)">→ Indentar</button>
+     <button id="outdent-code" type="button" title="Diminuir o recuo da linha ou das linhas selecionadas (Shift + Tab)">← Recuar</button>
+     <button id="undo-code" type="button" aria-label="Desfazer edição" title="Desfazer (Ctrl ou ⌘ + Z)">↶</button>
+     <button id="redo-code" type="button" aria-label="Refazer edição" title="Refazer (Ctrl ou ⌘ + Shift + Z)">↷</button>
+    </div>
+    <p id="indent-help" class="indent-help">Selecione as linhas para ajustar um bloco. Esc, depois Tab, sai do editor.</p>
+    <p id="editor-message" class="editor-message" role="status" aria-live="polite"></p>
+    <div class="editor-wrap"><div class="line-gutter" id="line-gutter" aria-hidden="true"><div id="line-numbers"></div></div><div class="code-layer"><div id="highlight-viewport" aria-hidden="true"><pre id="highlight"></pre></div><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Código da missão" aria-describedby="indent-help" wrap="off"></textarea></div></div>
+    <div class="editor-footer"><span id="runtime-status"><i class="status-light amber"></i> Preparando Python…</span><button id="download-code" class="text-btn">Exportar .py ↗</button></div>
+   </div>
+   <div id="manual-pane" class="manual-pane" role="tabpanel" aria-labelledby="manual-tab" hidden></div>
+   <div class="run-bar"><button id="run-btn" class="primary" disabled><span>▶</span> Executar <kbd>⌘ ↵</kbd></button><button id="pause-btn" class="icon-btn" disabled aria-label="Pausar execução" title="Pausar">Ⅱ</button><button id="step-btn" class="icon-btn" disabled aria-label="Executar próxima ação" title="Avançar uma ação">▷|</button><button id="stop-btn" class="icon-btn" disabled aria-label="Interromper execução" title="Interromper">■</button><button id="reset-btn" class="icon-btn" aria-label="Reiniciar tentativa" title="Reiniciar tentativa">↺</button><select id="speed" aria-label="Velocidade de execução"><option value="700">1×</option><option value="350">2×</option><option value="1400">0,5×</option></select></div>
+   <section class="feedback"><div class="feedback-tabs" role="tablist" aria-label="Acompanhamento"><button id="console-tab" class="active" role="tab" aria-selected="true" aria-controls="console-pane">Console</button><button id="variables-tab" role="tab" aria-selected="false" aria-controls="variables-pane">Variáveis</button><span id="execution-counter">0 ações</span></div><div id="console-pane" role="tabpanel" aria-labelledby="console-tab"><div id="console" role="log" aria-label="Mensagens de execução" aria-live="polite"></div></div><div id="variables-pane" role="tabpanel" aria-labelledby="variables-tab" hidden><p class="empty-state">As variáveis do seu programa aparecerão aqui durante as ações.</p></div></section>
+   <section class="hint-card"><div class="hint-header"><span class="hint-symbol">✧</span><div><strong>Uma pista, não a resposta.</strong><p id="hint-subtitle">Nilo está aqui para pensar com você.</p></div><span id="hint-count">0 / 4</span></div><p id="hint-text" hidden></p><button id="hint-btn" class="hint-button">Preciso de uma pista <span>↗</span></button></section>
+  </aside>
+ </main>
+ <footer class="journey"><div class="journey-label"><span class="eyebrow">RECUPERAÇÃO DO DISTRITO</span><strong id="district-progress">0 de 8 conexões</strong></div><nav id="missions" aria-label="Missões da campanha"></nav><span class="journey-end">A CIDADE<br>COMEÇA COM VOCÊ.</span></footer>
+ <dialog id="help-dialog"><button class="dialog-close icon-btn" aria-label="Fechar">×</button><span class="eyebrow">BEM-VINDO, OPERADOR</span><h2>A cidade precisa das suas ideias.</h2><p>Escolha uma linguagem no editor para guiar Nilo. Observe o resultado, ajuste sua ideia e tente novamente. Cada missão recupera uma parte do distrito.</p><ol><li>Leia o objetivo no canto do mapa.</li><li>Escreva seu programa. O manual apresenta os comandos.</li><li>Execute e acompanhe Nilo. Você pode pausar e avançar uma ação por vez.</li><li>Se precisar, peça uma pista. Ela ajuda você a pensar, sem entregar a solução.</li></ol><p>O manual acompanha a sintaxe da linguagem escolhida. Cada comando de Nilo aguarda a ação terminar. O mapa usa colunas e linhas de 0 a 8: leste aumenta a coluna e sul aumenta a linha.</p><p class="muted">Oito missões com código real. Python e JavaScript executam no navegador; Lua, Java, Go e Swift também estão integrados à versão local. Progresso salvo neste dispositivo.</p><button id="repeat-guide" class="primary">Rever os primeiros passos →</button></dialog>
+
+ <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title">
+  <div class="welcome-top"><span class="brand-mark">CR<span>↗</span></span><span id="welcome-counter" class="eyebrow">01 / 02 · BEM-VINDO À CIDADE</span></div>
+  <div id="welcome-page-one">
+   <p class="welcome-chapter">CIDADE REINICIADA · A PRIMEIRA LUZ</p>
+   <h2 id="welcome-title">A cidade parou.<br>Suas ideias podem ligá-la de novo.</h2>
+   <p>Este é Nilo, o último robô de manutenção. Você vai escrever pequenas instruções para guiá-lo, recuperar peças e restaurar a energia do quarteirão.</p>
+   <div class="welcome-steps"><div><span>01</span><strong>Leia a missão</strong><p>Descubra o que precisa acontecer no mapa.</p></div><div><span>02</span><strong>Escreva e execute</strong><p>Seu código controla as ações de Nilo.</p></div><div><span>03</span><strong>Observe e aprenda</strong><p>Teste ideias e peça pistas quando precisar.</p></div></div>
+   <p class="welcome-note">Nunca programou? Tudo bem. Vamos explicar o primeiro comando com você.</p>
+  </div>
+  <div id="welcome-page-two" hidden>
+   <h2 id="language-title">Como você quer programar?</h2><p>O objetivo da missão é o mesmo. Os exemplos e o manual acompanham a linguagem que você escolher.</p>
+   <fieldset id="language-options" class="language-options"><legend>Linguagens para jogar</legend></fieldset>
+   <p class="language-note">Você pode trocar depois pelo seletor de linguagem no editor. A troca reinicia a tentativa, mantendo seus programas e conquistas.</p>
+   <label class="check-option"><input id="guided-start" type="checkbox" checked> Quero um guia para os primeiros passos</label>
+   <label class="check-option"><input id="music-start" type="checkbox" checked> Ouvir a trilha instrumental durante o jogo</label>
+  </div>
+  <div class="welcome-actions"><button id="welcome-back" class="secondary" hidden>← Voltar</button><button id="welcome-next" class="primary">Conhecer os controles →</button></div>
+ </dialog>
+ <section id="guide-card" class="guide-card" aria-label="Guia dos primeiros passos" aria-live="polite" hidden><div class="guide-heading"><span class="eyebrow">PRIMEIROS PASSOS · <span id="guide-count">1 / 4</span></span><button id="guide-close" class="text-btn" aria-label="Sair do tutorial">Pular ×</button></div><h2 id="guide-title"></h2><p id="guide-text"></p><button id="guide-next" class="primary">Próximo →</button></section>
+ <dialog id="lesson-dialog" aria-labelledby="lesson-title"><button id="lesson-close" class="icon-btn lesson-close" aria-label="Fechar explicação">×</button><span id="lesson-kicker" class="eyebrow"></span><h2 id="lesson-title"></h2><p id="lesson-body"></p><pre id="lesson-code"></pre><p id="lesson-explain"></p><div class="lesson-question"><span>PARA PENSAR</span><p id="lesson-question"></p></div><button id="lesson-start" class="primary">Entendi. Vou experimentar →</button></dialog>
+ <dialog id="audio-dialog" class="audio-dialog" aria-labelledby="audio-title"><button id="audio-close" class="icon-btn lesson-close" aria-label="Fechar controles de áudio">×</button><span class="eyebrow">RÁDIO DA ESTAÇÃO</span><h2 id="audio-title">Um ritmo para suas ideias.</h2><p>Instrumentais originais com piano elétrico, baixo e batidas suaves de R&B.</p><div class="now-playing"><span id="music-state">PAUSADA</span><strong id="track-name">Luzes da estação</strong><small id="track-mood">R&B suave · piano elétrico</small></div><div class="music-transport"><button id="music-toggle" class="primary">▶ Tocar música</button><button id="music-next" class="secondary" aria-label="Próxima música">Próxima ↗</button></div><label class="volume-label" for="music-volume">Volume da música <output id="music-volume-value">35%</output></label><input id="music-volume" type="range" min="0" max="100" value="35"><label class="check-option"><input id="effects-toggle" type="checkbox"> Efeitos sonoros do robô</label><label class="volume-label" for="effects-volume">Volume dos efeitos <output id="effects-volume-value">35%</output></label><input id="effects-volume" type="range" min="0" max="100" value="35"><p id="audio-message" class="muted">A trilha continua entre as missões. Ao sair desta aba, ela pausa.</p></dialog>
+ <script type="module" src="./js/app.js"></script>
+</body>
+</html>
